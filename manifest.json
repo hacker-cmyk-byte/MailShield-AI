@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "MAILSHIELD AI - Email Security Shield",
+  "version": "4.0.0",
+  "description": "Local-first Gmail phishing detection, header verification, URL inspection, and explainable threat analysis.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "core/utils/sanitizer.js",
+        "core/models/email_model.js",
+        "core/analyzers/sender_analyzer.js",
+        "core/analyzers/header_analyzer.js",
+        "core/analyzers/url_analyzer.js",
+        "core/analyzers/attachment_analyzer.js",
+        "core/engines/body_analyzer.js",
+        "core/engines/threat_scoring_engine.js",
+        "content/gmail_extractor.js",
+        "content/dom_observer.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "MAILSHIELD AI Security Shield",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*"
+      ],
+      "matches": [
+        "https://mail.google.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
