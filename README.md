@@ -12,13 +12,13 @@ MailShield AI examines email headers, sender information, URLs, attachments, and
 - **Attachment Analysis** – Identifies potentially risky attachment types and conditions.
 - **Body Analysis** – Detects suspicious language, credential requests, and phishing-related patterns.
 - **Threat Scoring** – Combines findings from multiple analysis modules into a risk score.
-- **Evidence-Based Results** – Provides explanations for individual findings instead of relying only on a risk score.
+- **Evidence-Based Results** – Explains individual findings instead of relying only on a risk score.
 
 ## How It Works
 
 MailShield AI runs inside the Gmail interface.
 
-When an email is opened, the extension extracts the available email information and passes it through its local analysis modules. Each module evaluates a different part of the email. The results are combined by the threat scoring engine to produce an overall assessment.
+When an email is opened, the extension extracts available email information and passes it through its local analysis modules. Each module evaluates a different part of the email. The results are combined by the threat scoring engine to produce an overall assessment.
 
 The analysis is rule-based and deterministic. It does not depend on a remote AI service or external threat-analysis API.
 
@@ -37,33 +37,33 @@ Privacy is a core design consideration.
 - HTML
 - CSS
 - Chrome Extension Manifest V3
-
-## Installation
-
-1. Clone or download this repository.
-2. Open Chrome and navigate to `chrome://extensions/`.
-3. Enable Developer mode.
-4. Select **Load unpacked**.
-5. Choose the project directory containing `manifest.json`.
-
-The extension will be loaded into Chrome and can be used with Gmail.
+- Python-based test utilities
 
 ## Testing
 
-The project includes automated tests for:
+The repository includes automated testing and validation resources.
 
-- Security checks
-- JavaScript syntax validation
-- Threat analysis logic
-- Popup interface behavior
-- Python test wrappers
+- **Security Checks** – Checks extension security-related configuration.
+- **JavaScript Syntax Validation** – Checks JavaScript files for syntax errors.
+- **Unit Tests** – Tests individual analysis and security-related modules.
+- **Threat Analysis Tests** – Validates detection and scoring behavior.
+- **Popup UI Tests** – Tests popup interface behavior.
+- **CI Workflow** – GitHub Actions workflow for automated checks.
+- **Issue Templates** – Templates for bug reports and feature requests.
+- **Dependabot Configuration** – Repository dependency update configuration.
 
 ## Limitations
 
-MailShield AI provides indicators for security investigation, not definitive proof that an email is malicious or safe.
+MailShield AI provides security indicators for investigation, not definitive proof that an email is malicious or safe.
 
 SPF, DKIM, and DMARC results may be marked as unavailable when the required evidence cannot be accessed or verified. A low risk score should not be treated as a guarantee of safety.
 
 ## Development Status
 
-The project is under active development. Features, detection logic, and test coverage may change as development continues.
+MailShield AI is under active development. Detection logic, features, and test coverage may change as development continues.
+
+For setup instructions, refer to [INSTALLATION.md](INSTALLATION.md).
+
+For security-related concerns, refer to [SECURITY.md](SECURITY.md).
+
+For contribution guidelines, refer to [CONTRIBUTING.md](CONTRIBUTING.md).
